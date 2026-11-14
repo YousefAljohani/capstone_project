@@ -1,0 +1,29 @@
+# Runs on every Pull Request and every push to main.
+# If anything fails, GitHub shows a red X on the PR.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.3.3
+
+      - name: Install dependencies (exact versions from uv.lock)
+        run: uv sync --locked
+
+      - name: Pre-commit checks (Ruff, notebooks, large files, ...)
+        run: uv run pre-commit run --all-files
+        env:
+          SKIP: no-commit-to-branch
+
+      - name: Run tests
+        run: uv run pytest

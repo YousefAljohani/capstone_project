@@ -1,0 +1,11 @@
+{
+  // VS Code suggests these when a teammate opens the project
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+    "charliermarsh.ruff",
+    "ms-toolsai.jupyter",
+    "tamasfe.even-better-toml"
+  ]
+}

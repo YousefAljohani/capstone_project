@@ -1,0 +1,97 @@
+# Credit Card Fraud Detection
+
+A machine learning project that detects fraudulent credit card transactions, built with a reproducible workflow so every team member works in the same environment.
+
+**Dataset:** [Kaggle – Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+
+## Getting started
+
+1. **Install the tools** (once per machine)
+
+   | Tool | Windows | Mac |
+   |---|---|---|
+   | Git | [git-scm.com](https://git-scm.com/downloads) | `xcode-select --install` |
+   | VS Code | [code.visualstudio.com](https://code.visualstudio.com) | [code.visualstudio.com](https://code.visualstudio.com) |
+   | uv | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+
+   After installing `uv`, close and reopen the terminal. You do not need to install Python: `uv` downloads the right version automatically.
+
+2. **Set up Git** (once per machine). Use the same email as your GitHub account so your commits are linked to your profile.
+
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "your-github-email"
+   ```
+
+3. **Clone and set up the project**
+
+   ```bash
+   git clone https://github.com/YousefAljohani/capstone_project.git
+   cd capstone_project
+   uv sync
+   uv run pre-commit install
+   code .
+   ```
+
+   When VS Code opens, click **Install All** for the recommended extensions, then select the interpreter: `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) → **Python: Select Interpreter** → `.venv`.
+
+4. **Download the data**
+
+   ```bash
+   uv run python -m fraud_detection.data
+   ```
+
+   Expected output: `Rows: 284,807 | Frauds: 492 (0.173%)`
+
+5. **Check that everything works**
+
+   ```bash
+   uv run pytest
+   ```
+
+## Daily commands
+
+| Command | What it does |
+|---|---|
+| `uv sync` | Updates libraries (run after every `git pull`) |
+| `uv run pytest` | Runs the tests |
+| `uv add <library>` | Adds a library to the project |
+| `uv add --dev <library>` | Adds a development-only tool |
+| `uv run pre-commit run --all-files` | Runs all code checks manually |
+
+## Project structure
+
+```
+├── .github/workflows/ci.yml  # Automatic checks on every pull request
+├── configs/config.yaml       # All settings (paths, seed, ...)
+├── data/raw/                 # Original data (not committed)
+├── data/processed/           # Processed data (not committed)
+├── models/                   # Trained models (not committed)
+├── notebooks/                # Exploration and experiments
+├── reports/figures/          # Plots and results
+├── src/fraud_detection/      # Main code
+│   ├── config.py             # Loads the config
+│   └── data.py               # Downloads, validates and loads the data
+├── tests/                    # Tests
+├── pyproject.toml            # Libraries and tool settings
+└── uv.lock                   # Exact library versions (do not edit by hand)
+```
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening your first pull request.
+
+## Team
+
+**ATHAR (Group 7)** — AI Course Capstone Project
+
+Samsung Innovation Campus - Immersive with MISK Skills
+
+| Name | GitHub |
+|---|---|
+| Albandari Altalhi | [@AlbandariAltalhi](https://github.com/AlbandariAltalhi) |
+| Aser Zahrani | [@ZahraniAser](https://github.com/ZahraniAser) |
+| Razan Alrashed | [@RazanAlrashed](https://github.com/RazanAlrashed) |
+| Remas Hamrun | [@Remas-pro](https://github.com/Remas-pro) |
+| Wiam Alrefaei | [@Wiam1O](https://github.com/Wiam1O) |
+| Yousef Aljohani | [@YousefAljohani](https://github.com/YousefAljohani) |

@@ -1,0 +1,33 @@
+{
+  // ---- Python: use the project's .venv ----
+  "python.terminal.activateEnvironment": true,
+
+  // ---- Format + fix code on save with Ruff (same style for everyone) ----
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+
+  // ---- Tests ----
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests"],
+
+  // ---- Notebooks run from the project root, so paths like data/raw/... work ----
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+
+  // ---- Same file format on Windows and Mac ----
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  // ---- Hide cache folders from the explorer ----
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true
+  }
+}

@@ -1,0 +1,42 @@
+# ---------- Python ----------
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# ---------- Data & models (never commit these) ----------
+data/raw/*
+data/processed/*
+models/*
+!**/.gitkeep
+
+# Data and model files saved anywhere else by mistake
+*.csv
+*.parquet
+*.zip
+*.pkl
+*.joblib
+
+# ---------- Secrets ----------
+.env
+.env.*
+!.env.example
+kaggle.json
+*.key
+*.pem
+
+# ---------- Logs ----------
+logs/
+*.log
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- OS / editors ----------
+.DS_Store
+Thumbs.db
+.idea/

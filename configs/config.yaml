@@ -1,0 +1,8 @@
+# Main project config. Every script reads its settings from here.
+
+seed: 42 # same random results for everyone
+
+data:
+  kaggle_dataset: mlg-ulb/creditcardfraud
+  raw_path: data/raw/creditcard.csv
+  target: Class # the column we want to predict (1 = fraud)

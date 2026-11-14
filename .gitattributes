@@ -1,0 +1,8 @@
+# Same line endings (LF) on every OS
+* text=auto eol=lf
+
+# Binary files: never touch
+*.png binary
+*.jpg binary
+*.joblib binary
+*.pkl binary
