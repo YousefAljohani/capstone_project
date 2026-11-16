@@ -18,6 +18,8 @@ LIBRARIES = [
     "kagglehub",
     "matplotlib",
     "seaborn",
+    "imblearn",
+    "xgboost",
 ]
 
 
