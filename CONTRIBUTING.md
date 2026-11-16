@@ -82,11 +82,27 @@ Checks run automatically before every commit. If a commit is blocked:
 
 ## Notebooks
 
-- Copy `notebooks/00-template-load-data.ipynb` and name it `number-name-topic.ipynb`, for example `01-sara-eda.ipynb`.
-- Do not edit a teammate's notebook. Work on your own copy.
-- Outputs are removed automatically on commit.
-- Before switching branches, click **Clear All Outputs** and save; otherwise Git will refuse to switch.
-- Move reusable code to `src/fraud_detection/` and add a test for it in `tests/`.
+Use notebooks to explore. Move final code to `src/fraud_detection/`.
+
+### Naming
+
+Format: `NN-stage-topic.ipynb`
+
+| Stage | Number | Example |
+|-------|--------|---------|
+| Template | 00 | `00-template-load-data.ipynb` |
+| EDA | 01 | `01-eda-amount-time.ipynb` |
+| Features | 02 | `02-features-scaling.ipynb` |
+| Training | 03 | `03-train-baseline.ipynb` |
+| Evaluation | 04 | `04-evaluate-threshold.ipynb` |
+
+### Rules
+
+1. Copy the template to start a new notebook.
+2. Pick a topic no one else is using.
+3. Do not edit someone else's notebook.
+4. Clear all outputs before switching branches.
+5. Move reusable code to `src/fraud_detection/` and add tests.
 
 ## Dependencies
 
