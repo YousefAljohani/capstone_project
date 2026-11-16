@@ -58,23 +58,33 @@ A machine learning project that detects fraudulent credit card transactions, bui
 | `uv add <library>` | Adds a library to the project |
 | `uv add --dev <library>` | Adds a development-only tool |
 | `uv run pre-commit run --all-files` | Runs all code checks manually |
+| `uv run python -m fraud_detection.pipeline` | Runs the full pipeline |
 
 ## Project structure
 
 ```
-├── .github/workflows/ci.yml  # Automatic checks on every pull request
-├── configs/config.yaml       # All settings (paths, seed, ...)
-├── data/raw/                 # Original data (not committed)
-├── data/processed/           # Processed data (not committed)
-├── models/                   # Trained models (not committed)
-├── notebooks/                # Exploration and experiments
-├── reports/figures/          # Plots and results
-├── src/fraud_detection/      # Main code
-│   ├── config.py             # Loads the config
-│   └── data.py               # Downloads, validates and loads the data
-├── tests/                    # Tests
-├── pyproject.toml            # Libraries and tool settings
-└── uv.lock                   # Exact library versions (do not edit by hand)
+capstone_project/
+├── .github/
+│   ├── workflows/ci.yml          # Runs checks and tests on every pull request
+│   └── pull_request_template.md
+├── .vscode/                      # Shared editor settings and extensions
+├── configs/
+│   └── config.yaml               # Project settings
+├── data/
+│   ├── raw/                      # Original dataset (not committed)
+│   └── processed/                # Prepared data (not committed)
+├── models/                       # Trained models (not committed)
+├── notebooks/                    # Exploration, named NN-stage-topic.ipynb
+├── src/fraud_detection/
+│   ├── config.py                 # Load settings
+│   ├── data.py                   # Download, load and validate data
+│   ├── features.py               # Split and scale data
+│   ├── train.py                  # Train the model
+│   ├── evaluate.py               # Compute metrics
+│   └── pipeline.py               # Run all stages in order
+├── tests/                        # Tests (uv run pytest)
+├── pyproject.toml                # Dependencies and tool settings
+└── uv.lock                       # Exact library versions
 ```
 
 ## Contributing
