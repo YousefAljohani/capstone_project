@@ -75,6 +75,7 @@ capstone_project/
 │   └── processed/                # Prepared data (not committed)
 ├── models/                       # Trained models (not committed)
 ├── notebooks/                    # Exploration, named NN-stage-topic.ipynb
+├── reports/figures/              # Saved charts and results
 ├── src/fraud_detection/
 │   ├── config.py                 # Load settings
 │   ├── data.py                   # Download, load and validate data
