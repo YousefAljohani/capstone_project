@@ -34,8 +34,10 @@ def load_config(path: str | Path = DEFAULT_CONFIG) -> dict[str, Any]:
     with path.open(encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
-    # make the data path absolute so it works from any folder
-    raw_path = Path(cfg["data"]["raw_path"])
-    if not raw_path.is_absolute():
-        cfg["data"]["raw_path"] = str(root / raw_path)
+    # make every dataset path absolute so it works from any folder
+    for section in cfg.values():
+        if isinstance(section, dict) and "raw_path" in section:
+            raw_path = Path(section["raw_path"])
+            if not raw_path.is_absolute():
+                section["raw_path"] = str(root / raw_path)
     return cfg

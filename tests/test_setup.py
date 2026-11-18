@@ -7,7 +7,15 @@ from pathlib import Path
 import pytest
 
 from fraud_detection.config import load_config
-from fraud_detection.data import EXPECTED_COLUMNS, TARGET_COLUMN, load_data
+from fraud_detection.data import (
+    DOWNLOAD_COMMAND,
+    EXPECTED_COLUMNS,
+    PAYSIM_COLUMNS,
+    PAYSIM_TARGET,
+    TARGET_COLUMN,
+    load_data,
+    load_paysim,
+)
 
 LIBRARIES = [
     "numpy",
@@ -38,6 +46,12 @@ def test_config_loads():
     assert {"kaggle_dataset", "raw_path", "target"} <= cfg["data"].keys()
 
 
+def test_all_dataset_paths_are_absolute():
+    cfg = load_config()
+    for section in ("data", "paysim_data"):
+        assert Path(cfg[section]["raw_path"]).is_absolute()
+
+
 def test_real_data_loads():
     path = Path(load_config()["data"]["raw_path"])
     if not path.exists():
@@ -47,3 +61,14 @@ def test_real_data_loads():
     assert list(df.columns) == EXPECTED_COLUMNS
     assert len(df) == 284_807
     assert int(df[TARGET_COLUMN].sum()) == 492
+
+
+def test_real_paysim_loads():
+    path = Path(load_config()["paysim_data"]["raw_path"])
+    if not path.exists():
+        pytest.skip(f"Data not downloaded yet. Run: {DOWNLOAD_COMMAND} --dataset paysim")
+
+    df = load_paysim(path)
+    assert list(df.columns) == PAYSIM_COLUMNS
+    assert len(df) == 6_362_620
+    assert int(df[PAYSIM_TARGET].sum()) == 8_213
