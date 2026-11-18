@@ -6,3 +6,8 @@ data:
   kaggle_dataset: mlg-ulb/creditcardfraud
   raw_path: data/raw/creditcard.csv
   target: Class # the column we want to predict (1 = fraud)
+
+paysim_data:
+  kaggle_dataset: amanalisiddiqui/fraud-detection-dataset
+  raw_path: data/raw/paysim.csv
+  target: isFraud # 1 = fraud
