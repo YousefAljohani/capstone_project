@@ -90,7 +90,7 @@ Format: `NN-stage-topic.ipynb`
 
 | Stage | Number | Example |
 |-------|--------|---------|
-| Template | 00 | `00-template-load-data.ipynb` |
+| Template | 00 | `00-template-creditcard.ipynb`, `00-template-paysim.ipynb` |
 | EDA | 01 | `01-eda-amount-time.ipynb` |
 | Features | 02 | `02-features-scaling.ipynb` |
 | Training | 03 | `03-train-baseline.ipynb` |
@@ -98,7 +98,7 @@ Format: `NN-stage-topic.ipynb`
 
 ### Rules
 
-1. Copy the template to start a new notebook.
+1. Copy the template for your dataset to start a new notebook.
 2. Pick a topic no one else is using.
 3. Do not edit someone else's notebook.
 4. Clear all outputs before switching branches.
