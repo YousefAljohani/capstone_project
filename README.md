@@ -2,7 +2,10 @@
 
 A machine learning project that detects fraudulent credit card transactions, built with a reproducible workflow so every team member works in the same environment.
 
-**Dataset:** [Kaggle – Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+**Datasets:**
+
+- [Kaggle – Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) (main dataset)
+- [Kaggle – Fraud Detection Dataset (PaySim)](https://www.kaggle.com/datasets/amanalisiddiqui/fraud-detection-dataset)
 
 ## Getting started
 
@@ -39,9 +42,15 @@ A machine learning project that detects fraudulent credit card transactions, bui
 
    ```bash
    uv run python -m fraud_detection.data
+   uv run python -m fraud_detection.data --dataset paysim
    ```
 
-   Expected output: `Rows: 284,807 | Frauds: 492 (0.173%)`
+   Expected output:
+
+   ```
+   Rows: 284,807 | Frauds: 492 (0.173%)
+   Rows: 6,362,620 | Frauds: 8,213 (0.129%)
+   ```
 
 5. **Check that everything works**
 
@@ -71,14 +80,14 @@ capstone_project/
 ├── configs/
 │   └── config.yaml               # Project settings
 ├── data/
-│   ├── raw/                      # Original dataset (not committed)
+│   ├── raw/                      # Original datasets (not committed)
 │   └── processed/                # Prepared data (not committed)
 ├── models/                       # Trained models (not committed)
 ├── notebooks/                    # Exploration, named NN-stage-topic.ipynb
 ├── reports/figures/              # Saved charts and results
 ├── src/fraud_detection/
 │   ├── config.py                 # Load settings
-│   ├── data.py                   # Download, load and validate data
+│   ├── data.py                   # Download, load and validate datasets
 │   ├── features.py               # Split and scale data
 │   ├── train.py                  # Train the model
 │   ├── evaluate.py               # Compute metrics
