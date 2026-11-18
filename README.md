@@ -31,10 +31,12 @@ A machine learning project that detects fraudulent credit card transactions, bui
    ```bash
    git clone https://github.com/YousefAljohani/capstone_project.git
    cd capstone_project
-   uv sync
-   uv run pre-commit install
+   bash scripts/setup.sh
    code .
    ```
+
+   The setup script installs the libraries, the Git hooks and the notebook filter, then runs the setup tests.
+   Already have the project? Run `git pull` first, then `bash scripts/setup.sh` once.
 
    When VS Code opens, click **Install All** for the recommended extensions, then select the interpreter: `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) → **Python: Select Interpreter** → `.venv`.
 
@@ -85,6 +87,8 @@ capstone_project/
 ├── models/                       # Trained models (not committed)
 ├── notebooks/                    # Exploration, named NN-stage-topic.ipynb
 ├── reports/figures/              # Saved charts and results
+├── scripts/
+│   └── setup.sh                  # One-time local setup (bash scripts/setup.sh)
 ├── src/fraud_detection/
 │   ├── config.py                 # Load settings
 │   ├── data.py                   # Download, load and validate datasets
