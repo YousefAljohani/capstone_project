@@ -29,4 +29,5 @@ repos:
   - repo: https://github.com/kynan/nbstripout
     rev: 0.9.1
     hooks:
-      - id: nbstripout   # removes notebook outputs before commit
+      - id: nbstripout   # removes outputs and editor-specific metadata before commit
+        args: ["--extra-keys", "metadata.kernelspec metadata.language_info"]
