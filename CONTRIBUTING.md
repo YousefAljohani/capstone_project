@@ -25,9 +25,12 @@ All changes reach `main` through a pull request. Never commit or push directly t
 3. **Commit your work** in small, meaningful steps
 
    ```bash
-   git add .
+   git status
+   git add <file>
    git commit -m "Add amount analysis"
    ```
+
+   Add files by name instead of `git add .`, so only the changes you intend are committed.
 
 4. **Push the branch**
 
@@ -75,7 +78,8 @@ Checks run automatically before every commit. If a commit is blocked:
 
 | Message | What to do |
 |---|---|
-| `files were modified by this hook` | The check fixed the file. Run `git add .` and `git commit` again. |
+| `files were modified by this hook` | The check fixed the file. Run `git add <file>` and `git commit` again. |
+| `fixed mixed line endings` | Line endings were converted to LF (common on Windows). Run `git add <file>` and `git commit` again. |
 | `don't commit to branch ... Failed` | You are on `main`. Create a branch with `git checkout -b feature/...`; your changes move with you. |
 | `check for added large files ... Failed` | You tried to commit a large file, usually data. Unstage it with `git reset <file>`. |
 | `detect private key ... Failed` | A key or secret is in your files. Remove it before committing. |
