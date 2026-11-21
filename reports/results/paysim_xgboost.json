@@ -1,0 +1,50 @@
+{
+  "tuning": {
+    "model": "xgboost",
+    "dataset": "paysim",
+    "imbalance": "smote",
+    "smote_ratio": 0.1,
+    "cv_folds": 3,
+    "n_iter": 10,
+    "scoring": "average_precision",
+    "cv_pr_auc_mean": 0.9935,
+    "cv_pr_auc_std": 0.0008,
+    "best_params": {
+      "colsample_bytree": 0.9041986740582306,
+      "learning_rate": 0.06049716507542575,
+      "max_depth": 7,
+      "min_child_weight": 2,
+      "n_estimators": 489,
+      "reg_lambda": 0.3034247005811288,
+      "subsample": 0.8733054075301833
+    },
+    "train_rows": 500000,
+    "train_frauds": 6570,
+    "fit_seconds": 59.8
+  },
+  "test": {
+    "pr_auc": 0.9729163196124883,
+    "roc_auc": 0.9997365565821446,
+    "precision": 0.5269964435822826,
+    "recall": 0.9920876445526476,
+    "f1": 0.6883445945945946,
+    "threshold": 0.5,
+    "tn": 1269418,
+    "fp": 1463,
+    "fn": 13,
+    "tp": 1630,
+    "baseline_pr_auc": 0.0012911347840983745
+  },
+  "data": {
+    "train": {
+      "rows": 5090096,
+      "frauds": 6570,
+      "fraud_rate": 0.0012907418642005967
+    },
+    "test": {
+      "rows": 1272524,
+      "frauds": 1643,
+      "fraud_rate": 0.0012911347840983745
+    }
+  }
+}
