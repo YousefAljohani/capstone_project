@@ -1,0 +1,14 @@
+{
+  "logistic_regression": {
+    "p50_ms": 1.2,
+    "p95_ms": 1.35,
+    "requests": 200,
+    "batch_rows_per_second": 2392573
+  },
+  "xgboost": {
+    "p50_ms": 2.17,
+    "p95_ms": 2.43,
+    "requests": 200,
+    "batch_rows_per_second": 825437
+  }
+}

@@ -14,7 +14,8 @@ from fraud_detection.features import (
     prepare_data,
     split_data,
 )
-from fraud_detection.train import MODEL_NAMES, build_pipeline, training_settings, tune_model
+from fraud_detection.tabm_model import tabm_is_available
+from fraud_detection.train import CORE_MODELS, build_pipeline, training_settings, tune_model
 
 FAST = {"cv_folds": 2, "n_iter": 2, "n_jobs": 1, "smote_k": 2, "smote_ratio": 0.5}
 
@@ -132,7 +133,7 @@ def test_scaler_is_fitted_on_training_data_only(big_df, cfg):
     )
 
 
-@pytest.mark.parametrize("model_name", MODEL_NAMES)
+@pytest.mark.parametrize("model_name", CORE_MODELS)
 def test_each_model_tunes_and_evaluates(model_name, big_df, cfg):
     X_train, X_test, y_train, y_test = prepare_data(big_df, cfg, "creditcard")
     result = tune_model(X_train, y_train, cfg, model_name, "creditcard", **FAST)
@@ -153,3 +154,14 @@ def test_paysim_path_runs(big_paysim_df, cfg):
     X_train, X_test, y_train, y_test = prepare_data(big_paysim_df, cfg, "paysim")
     result = tune_model(X_train, y_train, cfg, "xgboost", "paysim", **FAST)
     assert evaluate(result.best_estimator, X_test, y_test)["pr_auc"] > 0
+
+
+@pytest.mark.skipif(
+    not tabm_is_available(), reason="TabM extra not installed (uv sync --extra tabm)"
+)
+def test_tabm_tunes_and_evaluates(big_df, cfg):
+    X_train, X_test, y_train, y_test = prepare_data(big_df, cfg, "creditcard")
+    result = tune_model(X_train, y_train, cfg, "tabm", "creditcard", **FAST)
+    metrics = evaluate(result.best_estimator, X_test, y_test)
+    assert metrics["tp"] + metrics["fn"] == y_test.sum()
+    assert metrics["pr_auc"] > metrics["baseline_pr_auc"]

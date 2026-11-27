@@ -17,14 +17,14 @@ from fraud_detection.config import DEFAULT_CONFIG, find_project_root, load_confi
 from fraud_detection.data import DATASETS
 from fraud_detection.evaluate import evaluate, metrics_table, save_json
 from fraud_detection.features import class_balance, get_spec, prepare_data
-from fraud_detection.train import MODEL_NAMES, save_model, tune_model
+from fraud_detection.train import CORE_MODELS, MODEL_NAMES, save_model, tune_model
 
 
 def run_models(
     df: pd.DataFrame,
     cfg: dict,
     dataset: str = "creditcard",
-    model_names: tuple[str, ...] | list[str] = MODEL_NAMES,
+    model_names: tuple[str, ...] | list[str] = CORE_MODELS,
     results_dir: str | Path | None = None,
     models_dir: str | Path | None = None,
     **overrides: Any,
@@ -59,7 +59,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Tune and evaluate the fraud models")
     parser.add_argument("--config", default=str(DEFAULT_CONFIG))
     parser.add_argument("--dataset", choices=list(DATASETS), default="creditcard")
-    parser.add_argument("--models", nargs="+", choices=MODEL_NAMES, default=list(MODEL_NAMES))
+    parser.add_argument("--models", nargs="+", choices=MODEL_NAMES, default=list(CORE_MODELS))
     parser.add_argument("--cv-folds", type=int, help="override training.cv_folds")
     parser.add_argument("--n-iter", type=int, help="override training.n_iter")
     parser.add_argument("--imbalance", choices=["smote", "class_weight", "none"])

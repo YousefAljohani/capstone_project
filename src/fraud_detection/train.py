@@ -26,7 +26,9 @@ from xgboost import XGBClassifier
 
 from fraud_detection.features import DatasetSpec, build_preprocessor, downsample_majority, get_spec
 
-MODEL_NAMES = ("logistic_regression", "random_forest", "xgboost")
+CORE_MODELS = ("logistic_regression", "random_forest", "xgboost")
+OPTIONAL_MODELS = ("tabm",)  # need extra packages: uv sync --extra tabm
+MODEL_NAMES = CORE_MODELS + OPTIONAL_MODELS
 
 # Used when a setting is missing from configs/config.yaml (section `training`)
 DEFAULT_SETTINGS: dict[str, Any] = {
@@ -80,6 +82,10 @@ def make_estimator(
             n_jobs=threads,
             random_state=seed,
         )
+    if model_name == "tabm":
+        from fraud_detection.tabm_model import TabMClassifier
+
+        return TabMClassifier(pos_weight=scale_pos_weight if weighted else 1.0, random_state=seed)
     raise ValueError(f"Unknown model '{model_name}'. Choose from {MODEL_NAMES}")
 
 
@@ -124,6 +130,15 @@ def param_space(model_name: str) -> dict[str, Any]:
             "model__colsample_bytree": uniform(0.5, 0.5),  # 0.5 to 1.0
             "model__min_child_weight": randint(1, 10),
             "model__reg_lambda": loguniform(0.1, 10),
+        }
+    if model_name == "tabm":
+        return {
+            "model__n_blocks": [1, 2, 3],
+            "model__d_block": [128, 256, 512],
+            "model__dropout": uniform(0.0, 0.3),
+            "model__lr": loguniform(5e-4, 3e-3),
+            "model__weight_decay": loguniform(1e-4, 1e-2),
+            "model__epochs": [8, 12, 16],
         }
     raise ValueError(f"Unknown model '{model_name}'. Choose from {MODEL_NAMES}")
 
