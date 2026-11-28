@@ -31,6 +31,7 @@ MODEL_LABELS = {
     "xgboost": "XGBoost",
     "tabm": "TabM",
     "kumo": "Kumo-Tabular",
+    "kumo_eng": "Kumo Tabular (+2 error features)",
 }
 # One fixed colour per model (same in every chart): blue, orange, green, yellow, purple.
 MODEL_COLORS = {
@@ -39,6 +40,7 @@ MODEL_COLORS = {
     "xgboost": "#1baf7a",
     "tabm": "#eda100",
     "kumo": "#8a5cd8",
+    "kumo_eng": "#c0488f",
 }
 METRICS = [("pr_auc", "PR-AUC"), ("precision", "Precision"), ("recall", "Recall")]
 INK, INK_SOFT, GRID = "#0b0b0b", "#52514e", "#e4e3df"

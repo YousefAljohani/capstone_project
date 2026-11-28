@@ -26,3 +26,15 @@ training:
   max_train_rows: # speed-up for the huge PaySim file: keep all frauds, sample the rest
     creditcard: null
     paysim: 500000
+
+# Settings for NVIDIA Kumo Tabular (src/fraud_detection/kumo.py). Kumo is not trained: it reads
+# labeled rows (the "context") and predicts new rows in one pass.
+kumo:
+  size: small # small | medium | large
+  num_estimators: 4 # ensemble members; 8 runs out of memory on a 16 GB T4
+  context_rows: 20000 # labeled rows Kumo sees (it was trained with up to 60,000)
+  fraud_share: 0.10 # share of frauds in the context (real rate is 0.13%); real rows, no SMOTE
+  context_seed: 0 # fixed in advance so we do not pick a lucky context
+  batch_size: 20000 # query rows scored per call
+  validation_normals: 50000 # normal validation rows scored (weighted back); all frauds are kept
+  engineered_features: false # true = add errorOrig / errorDest to the 7 raw PaySim columns
