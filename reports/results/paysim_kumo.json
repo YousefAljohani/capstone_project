@@ -1,0 +1,44 @@
+{
+  "tuning": {
+    "model": "kumo",
+    "dataset": "paysim",
+    "imbalance": "none",
+    "smote_ratio": null,
+    "cv_folds": 2,
+    "n_iter": 1,
+    "scoring": "average_precision",
+    "cv_pr_auc_mean": 0.9972,
+    "cv_pr_auc_std": 0.0008,
+    "best_params": {
+      "max_context": 30000
+    },
+    "train_rows": 500000,
+    "train_frauds": 6570,
+    "fit_seconds": 1574.6
+  },
+  "test": {
+    "pr_auc": 0.9901681918429596,
+    "roc_auc": 0.9999282347343308,
+    "precision": 0.6180790960451977,
+    "recall": 0.9987827145465612,
+    "f1": 0.7636109818520243,
+    "threshold": 0.5,
+    "tn": 1269867,
+    "fp": 1014,
+    "fn": 2,
+    "tp": 1641,
+    "baseline_pr_auc": 0.0012911347840983745
+  },
+  "data": {
+    "train": {
+      "rows": 5090096,
+      "frauds": 6570,
+      "fraud_rate": 0.0012907418642005967
+    },
+    "test": {
+      "rows": 1272524,
+      "frauds": 1643,
+      "fraud_rate": 0.0012911347840983745
+    }
+  }
+}

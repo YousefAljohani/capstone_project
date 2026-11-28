@@ -24,6 +24,11 @@ dependencies = [
 tabm = [
     "tabm>=0.0.3",
 ]
+# Optional: NVIDIA Kumo-Tabular foundation model (installs PyTorch, which is large).
+# Install with:  uv sync --extra kumo
+kumo = [
+    "structured-data-models>=0.3.0",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]

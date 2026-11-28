@@ -1,4 +1,5 @@
-"""Train and tune the models: Logistic Regression, Random Forest and XGBoost.
+"""Train and tune the models: Logistic Regression, Random Forest and XGBoost (+ optional TabM
+and Kumo-Tabular).
 
 Every model sits in one pipeline: scaling -> SMOTE -> classifier. During tuning the whole
 pipeline is fitted on the training folds only, so scaling and SMOTE never see the validation
@@ -27,7 +28,10 @@ from xgboost import XGBClassifier
 from fraud_detection.features import DatasetSpec, build_preprocessor, downsample_majority, get_spec
 
 CORE_MODELS = ("logistic_regression", "random_forest", "xgboost")
-OPTIONAL_MODELS = ("tabm",)  # need extra packages: uv sync --extra tabm
+OPTIONAL_MODELS = ("tabm", "kumo")  # need extra packages: uv sync --extra tabm / --extra kumo
+# Foundation models that are not trained on our data: they read real example rows as context,
+# so SMOTE (synthetic frauds) and class weights are never applied to them.
+IN_CONTEXT_MODELS = ("kumo",)
 MODEL_NAMES = CORE_MODELS + OPTIONAL_MODELS
 
 # Used when a setting is missing from configs/config.yaml (section `training`)
@@ -86,6 +90,10 @@ def make_estimator(
         from fraud_detection.tabm_model import TabMClassifier
 
         return TabMClassifier(pos_weight=scale_pos_weight if weighted else 1.0, random_state=seed)
+    if model_name == "kumo":
+        from fraud_detection.kumo_model import KumoTabularClassifier
+
+        return KumoTabularClassifier(random_state=seed)
     raise ValueError(f"Unknown model '{model_name}'. Choose from {MODEL_NAMES}")
 
 
@@ -98,7 +106,7 @@ def build_pipeline(
 ) -> Pipeline:
     """scaling -> (SMOTE) -> classifier. SMOTE only acts while fitting, never when predicting."""
     steps: list[tuple[str, Any]] = [("prep", build_preprocessor(spec))]
-    if settings["imbalance"] == "smote":
+    if settings["imbalance"] == "smote" and model_name not in IN_CONTEXT_MODELS:
         smote = SMOTE(
             sampling_strategy=settings["smote_ratio"],
             k_neighbors=settings["smote_k"],
@@ -140,6 +148,9 @@ def param_space(model_name: str) -> dict[str, Any]:
             "model__weight_decay": loguniform(1e-4, 1e-2),
             "model__epochs": [8, 12, 16],
         }
+    if model_name == "kumo":
+        # Nothing is trained, so there is nothing to tune: one setting, scored with CV.
+        return {"model__max_context": [30_000]}
     raise ValueError(f"Unknown model '{model_name}'. Choose from {MODEL_NAMES}")
 
 
@@ -204,6 +215,8 @@ def tune_model(
 ) -> TuneResult:
     """Random search with stratified cross-validation, scored by PR-AUC."""
     settings = training_settings(cfg, **overrides)
+    if model_name in IN_CONTEXT_MODELS:
+        settings["imbalance"] = "none"
     seed = cfg.get("seed", 42)
     spec = get_spec(dataset)
 

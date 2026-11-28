@@ -30,13 +30,15 @@ MODEL_LABELS = {
     "random_forest": "Random Forest",
     "xgboost": "XGBoost",
     "tabm": "TabM",
+    "kumo": "Kumo-Tabular",
 }
-# One fixed colour per model (same in every chart): blue, orange, aqua.
+# One fixed colour per model (same in every chart): blue, orange, green, yellow, purple.
 MODEL_COLORS = {
     "logistic_regression": "#2a78d6",
     "random_forest": "#eb6834",
     "xgboost": "#1baf7a",
     "tabm": "#eda100",
+    "kumo": "#8a5cd8",
 }
 METRICS = [("pr_auc", "PR-AUC"), ("precision", "Precision"), ("recall", "Recall")]
 INK, INK_SOFT, GRID = "#0b0b0b", "#52514e", "#e4e3df"

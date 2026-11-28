@@ -14,6 +14,7 @@ from fraud_detection.features import (
     prepare_data,
     split_data,
 )
+from fraud_detection.kumo_model import kumo_is_available, sample_context
 from fraud_detection.tabm_model import tabm_is_available
 from fraud_detection.train import CORE_MODELS, build_pipeline, training_settings, tune_model
 
@@ -162,6 +163,58 @@ def test_paysim_path_runs(big_paysim_df, cfg):
 def test_tabm_tunes_and_evaluates(big_df, cfg):
     X_train, X_test, y_train, y_test = prepare_data(big_df, cfg, "creditcard")
     result = tune_model(X_train, y_train, cfg, "tabm", "creditcard", **FAST)
+    metrics = evaluate(result.best_estimator, X_test, y_test)
+    assert metrics["tp"] + metrics["fn"] == y_test.sum()
+    assert metrics["pr_auc"] > metrics["baseline_pr_auc"]
+
+
+def test_kumo_context_keeps_frauds_and_size():
+    y = np.array([1] * 50 + [0] * 950)
+    keep = sample_context(y, max_rows=200, seed=0)
+    assert len(keep) == 200
+    assert y[keep].sum() == 50  # every fraud kept
+    assert len(sample_context(y, max_rows=5000)) == len(y)  # small data: everything kept
+
+
+def test_kumo_context_caps_fraud_share():
+    y = np.array([1] * 500 + [0] * 500)
+    keep = sample_context(y, max_rows=100, seed=0)
+    assert len(keep) == 100 and y[keep].sum() == 50
+
+
+def test_kumo_pipeline_never_uses_smote(cfg):
+    settings = training_settings(cfg)  # config default is SMOTE
+    pipe = build_pipeline("kumo", DATASET_SPECS["creditcard"], settings)
+    assert [name for name, _ in pipe.steps] == ["prep", "model"]
+
+
+@pytest.mark.skipif(
+    not kumo_is_available(), reason="Kumo extra not installed (uv sync --extra kumo)"
+)
+def test_kumo_reads_fraud_column_by_name(monkeypatch):
+    """Kumo may return the class columns as ("1", "0"): the fraud score must still be picked."""
+    import sdm
+    import torch
+
+    from fraud_detection.kumo_model import KumoTabularClassifier
+
+    class FakeKumo:
+        def predict(self, x):
+            fraud = torch.full((len(x), 1), 0.9)
+            return sdm.TableTensor.from_tensor(torch.cat([fraud, 1 - fraud], 1), columns=["1", "0"])
+
+    clf = KumoTabularClassifier(max_context=50).fit(np.zeros((10, 3)), np.array([0] * 8 + [1] * 2))
+    monkeypatch.setattr(clf, "_model", lambda: (FakeKumo(), "cpu"))
+    assert np.allclose(clf.predict_proba(np.zeros((5, 3)))[:, 1], 0.9)
+
+
+@pytest.mark.skipif(
+    not kumo_is_available(), reason="Kumo extra not installed (uv sync --extra kumo)"
+)
+def test_kumo_predicts(big_df, cfg):
+    X_train, X_test, y_train, y_test = prepare_data(big_df, cfg, "creditcard")
+    result = tune_model(X_train, y_train, cfg, "kumo", "creditcard", cv_folds=2, n_jobs=1)
+    assert result.summary()["imbalance"] == "none"
     metrics = evaluate(result.best_estimator, X_test, y_test)
     assert metrics["tp"] + metrics["fn"] == y_test.sum()
     assert metrics["pr_auc"] > metrics["baseline_pr_auc"]
