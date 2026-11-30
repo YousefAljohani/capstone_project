@@ -21,6 +21,30 @@ models/*
 *.pkl
 *.joblib
 
+# ---------- Generated results ----------
+# The notebooks write all their results to reports/. Only the documents and
+# charts used in the report and the slides are committed (listed below).
+# Chart names start with the notebook that makes them, e.g. 03c-ps-main-model-choice.png.
+reports/*
+!reports/MODEL_CARD.md
+!reports/EXECUTIVE_SUMMARY.md
+!reports/ps_key_numbers.json
+!reports/figures/
+reports/figures/*
+!reports/figures/.gitkeep
+!reports/figures/01-ps-loss-concentration.png
+!reports/figures/01-target-distribution.png
+!reports/figures/03a-cc-test-ci.png
+!reports/figures/03c-ps-drain-ratio.png
+!reports/figures/03c-ps-main-model-choice.png
+!reports/figures/04-shap-case-false-alarm.png
+!reports/figures/04-shap-importance.png
+!reports/figures/04-shap-top-reasons.png
+!reports/figures/05-monitor-decision-timeline.png
+!reports/figures/05-monitor-strategies-partial-drain.png
+!reports/figures/05-monitor-strategies-real.png
+!reports/figures/07-results-at-a-glance.png
+
 # ---------- Secrets ----------
 .env
 .env.*

@@ -130,6 +130,7 @@ Always commit `pyproject.toml` and `uv.lock` together. Do not use `pip install`:
 - Data (`data/`) or trained models (`models/`).
 - Keys, passwords or tokens (`.env`, `kaggle.json`, ...).
 - Paths from your own machine, such as `C:/Users/...`. Use the paths in `configs/config.yaml`.
+- Generated results in `reports/`. Only the documents and charts listed in `.gitignore` are committed; to share a new chart, add its name to that list in the same pull request. Charts are named after the notebook that makes them (`save_figure(..., prefix="03c")` → `03c-ps-main-model-choice.png`).
 
 `.gitignore` and the pre-commit checks block most of these automatically.
 

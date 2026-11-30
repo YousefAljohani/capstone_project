@@ -1,0 +1,209 @@
+{
+  "project": "Real-Time Fraud Detection with Self-Monitoring — Proof of Concept",
+  "date": "2026-11-30",
+  "consistent": true,
+  "model": "LightGBM",
+  "version": "03c",
+  "feature_set": "bank_realistic_ratio",
+  "features": [
+    "amount",
+    "oldbalanceOrg",
+    "oldbalanceDest",
+    "hour",
+    "is_transfer",
+    "drain_ratio"
+  ],
+  "threshold": 0.5862443679984434,
+  "trained_on_days": [
+    1,
+    12
+  ],
+  "test_pr_auc": 0.9914431993258292,
+  "test_pr_auc_ci": [
+    0.9877966295314484,
+    0.9946849278156503
+  ],
+  "test_recall": 0.9440389294403893,
+  "test_precision": 0.9544895448954489,
+  "test_amount_recall": 0.9954260213335345,
+  "test_roc_auc": 0.9999844859769598,
+  "alerts_per_day": 271.0,
+  "false_alarms_per_day": 12.333333333333334,
+  "missed_per_day": 15.333333333333334,
+  "test_days": [
+    15,
+    17
+  ],
+  "model_latency_p99_ms": 0.8434130193199962,
+  "rows": {
+    "train": 1729766,
+    "val": 361181,
+    "test": 524875,
+    "monitor": 154315
+  },
+  "fraud": {
+    "train": 3279,
+    "val": 488,
+    "test": 822,
+    "monitor": 3352
+  },
+  "shap_top": [
+    [
+      "drain_ratio",
+      65.2
+    ],
+    [
+      "oldbalanceDest",
+      9.9
+    ],
+    [
+      "oldbalanceOrg",
+      9.1
+    ],
+    [
+      "amount",
+      7.1
+    ]
+  ],
+  "shap_max_daily_change_pts": 2.6373523812929633,
+  "explain_latency_p99_ms": 5.6602030189242205,
+  "monitoring": {
+    "Real days": {
+      "Static": {
+        "Recall": 0.9495823389021479,
+        "Money caught": 0.9904467757442718,
+        "Alerts / day": 246.30769230769232,
+        "False alarms / day": 1.4615384615384615,
+        "Models used": 1.0,
+        "Days held": 0.0
+      },
+      "Periodic": {
+        "Recall": 0.9525656324582339,
+        "Money caught": 0.9918830733087534,
+        "Alerts / day": 250.92307692307693,
+        "False alarms / day": 5.3076923076923075,
+        "Models used": 5.0,
+        "Days held": 0.0
+      },
+      "Drift-triggered": {
+        "Recall": 0.9495823389021479,
+        "Money caught": 0.9904467757442718,
+        "Alerts / day": 246.30769230769232,
+        "False alarms / day": 1.4615384615384615,
+        "Models used": 1.0,
+        "Days held": 0.0
+      }
+    },
+    "Partial drain": {
+      "Static": {
+        "Recall": 0.21479713603818615,
+        "Money caught": 0.69801898063972,
+        "Alerts / day": 56.84615384615385,
+        "False alarms / day": 1.4615384615384615,
+        "Models used": 1.0,
+        "Days held": 0.0
+      },
+      "Periodic": {
+        "Recall": 0.5560859188544153,
+        "Money caught": 0.8793867172572664,
+        "Alerts / day": 155.23076923076923,
+        "False alarms / day": 11.846153846153847,
+        "Models used": 5.0,
+        "Days held": 0.0
+      },
+      "Drift-triggered": {
+        "Recall": 0.5423627684964201,
+        "Money caught": 0.860819555810544,
+        "Alerts / day": 152.07692307692307,
+        "False alarms / day": 12.23076923076923,
+        "Models used": 3.0,
+        "Days held": 0.0
+      }
+    },
+    "Currency error": {
+      "Static": {
+        "Recall": 0.9495823389021479,
+        "Money caught": 0.9904467757442718,
+        "Alerts / day": 246.30769230769232,
+        "False alarms / day": 1.4615384615384615,
+        "Models used": 1.0,
+        "Days held": 2.0
+      },
+      "Periodic": {
+        "Recall": 0.9528639618138425,
+        "Money caught": 0.9919048535540895,
+        "Alerts / day": 253.84615384615384,
+        "False alarms / day": 8.153846153846153,
+        "Models used": 5.0,
+        "Days held": 2.0
+      },
+      "Drift-triggered": {
+        "Recall": 0.9495823389021479,
+        "Money caught": 0.9904467757442718,
+        "Alerts / day": 246.30769230769232,
+        "False alarms / day": 1.4615384615384615,
+        "Models used": 1.0,
+        "Days held": 2.0
+      }
+    },
+    "Data outage": {
+      "Static": {
+        "Recall": 0.9513374154044473,
+        "Money caught": 0.9902392300761953,
+        "Alerts / day": 228.46153846153845,
+        "False alarms / day": 1.3846153846153846,
+        "Models used": 1.0,
+        "Days held": 0.0
+      },
+      "Periodic": {
+        "Recall": 0.9510151466322914,
+        "Money caught": 0.9915277880231113,
+        "Alerts / day": 231.84615384615384,
+        "False alarms / day": 4.846153846153846,
+        "Models used": 5.0,
+        "Days held": 0.0
+      },
+      "Drift-triggered": {
+        "Recall": 0.9513374154044473,
+        "Money caught": 0.9902392300761953,
+        "Alerts / day": 228.46153846153845,
+        "False alarms / day": 1.3846153846153846,
+        "Models used": 1.0,
+        "Days held": 0.0
+      }
+    }
+  },
+  "label_delay_days": 3,
+  "genai_backend": "ollama (granite4.1:8b)",
+  "guardrail_ok": true,
+  "guardrail_tests": 12,
+  "genai_rejected_pct": 55.00000000000001,
+  "genai_llm_p50_ms": 3134.2691999999997,
+  "cold_start": {
+    "CatBoost": {
+      "1": 0.955,
+      "2": 0.968,
+      "3": 0.988,
+      "5": 0.955,
+      "8": 0.945,
+      "12": 0.995
+    },
+    "LightGBM": {
+      "1": 0.942,
+      "2": 0.961,
+      "3": 0.966,
+      "5": 0.976,
+      "8": 0.976,
+      "12": 0.991
+    },
+    "XGBoost": {
+      "1": 0.856,
+      "2": 0.89,
+      "3": 0.904,
+      "5": 0.957,
+      "8": 0.94,
+      "12": 0.926
+    }
+  },
+  "cold_start_source": "ps_cold_start.csv"
+}

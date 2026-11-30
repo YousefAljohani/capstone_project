@@ -90,7 +90,8 @@ capstone_project/
 │   └── processed/                # Prepared data (not committed)
 ├── models/                       # Trained models (not committed)
 ├── notebooks/                    # Exploration, named NN-stage-topic.ipynb
-├── reports/figures/              # Saved charts and results
+├── reports/                      # Model Card, Executive Summary, key numbers
+│   └── figures/                  # Charts for the report and the slides
 ├── scripts/
 │   └── setup.sh                  # One-time local setup (bash scripts/setup.sh)
 ├── src/fraud_detection/
