@@ -103,7 +103,7 @@ Format: `NN-stage-topic.ipynb`
 | GenAI | 06 | `06-genai-explanations.ipynb` |
 | Report | 07 | `07-report-model-card.ipynb` |
 
-Notebooks run in number order. Within a stage, a topic can add a suffix, such as `03-train-paysim-tuning.ipynb`.
+Notebooks run in number order. When one stage has several notebooks that run in a set order, add a letter after the number: `03a-train-creditcard.ipynb`, `03b-train-creditcard-advanced.ipynb`, ...
 
 ### Rules
 
