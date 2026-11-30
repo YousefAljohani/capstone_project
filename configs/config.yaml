@@ -2,6 +2,13 @@
 
 seed: 42 # same random results for everyone
 
+# Where every stage reads and writes its files (relative to the project root)
+paths:
+  processed_dir: data/processed # prepared train/validation/test files
+  models_dir: models # trained models
+  reports_dir: reports # result tables and summaries
+  figures_dir: reports/figures # saved charts
+
 data:
   kaggle_dataset: mlg-ulb/creditcardfraud
   raw_path: data/raw/creditcard.csv
