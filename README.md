@@ -71,6 +71,7 @@ A machine learning project that detects fraudulent credit card transactions, bui
 | `uv add --dev <library>` | Adds a development-only tool |
 | `uv run pre-commit run --all-files` | Runs all code checks manually |
 | `uv run python -m fraud_detection.pipeline` | Runs the full pipeline |
+| `uv run streamlit run app/app.py` | Opens the demo app at http://localhost:8501 (run the notebooks first) |
 
 ## Project structure
 
@@ -80,6 +81,8 @@ capstone_project/
 │   ├── workflows/ci.yml          # Runs checks and tests on every pull request
 │   └── pull_request_template.md
 ├── .vscode/                      # Shared editor settings and extensions
+├── app/
+│   └── app.py                    # Streamlit demo: scoring, monitoring replay, model summary
 ├── configs/
 │   └── config.yaml               # Project settings
 ├── data/
