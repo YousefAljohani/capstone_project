@@ -97,6 +97,7 @@ capstone_project/
 │   ├── train.py                  # Train the model
 │   ├── evaluate.py               # Compute metrics
 │   ├── plots.py                  # Save charts to reports/figures
+│   ├── toolkit.py                # Shared PaySim code: scoring, explanations, alert texts
 │   └── pipeline.py               # Run all stages in order
 ├── tests/                        # Tests (uv run pytest)
 ├── pyproject.toml                # Dependencies and tool settings
