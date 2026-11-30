@@ -32,3 +32,7 @@ def test_absolute_paths_are_kept(tmp_path):
     config_file.write_text(f"paths:\n  models_dir: {tmp_path.as_posix()}\n", encoding="utf-8")
     cfg = load_config(config_file)
     assert Path(cfg["paths"]["models_dir"]) == tmp_path
+
+
+def test_tuning_does_not_replace_the_main_model_by_default():
+    assert load_config()["paysim_model"]["allow_tuned_main_model"] is False

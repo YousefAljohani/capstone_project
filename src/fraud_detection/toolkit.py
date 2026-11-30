@@ -58,7 +58,7 @@ def main_model_warning(main):
             f"({', '.join(used)}). "
             "Re-run 03c-train-paysim (and 03e-train-paysim-tuning if used), then this notebook."
         )
-    if main.get("version") not in ("04", "04c"):
+    if main.get("version") not in ("03c", "03e"):
         return (
             "⚠️ The main model was saved by an old notebook version. Re-run "
             "03c-train-paysim (and 03e-train-paysim-tuning if used)."

@@ -14,6 +14,11 @@ data:
   raw_path: data/raw/creditcard.csv
   target: Class # the column we want to predict (1 = fraud)
 
+# Main PaySim model. 03c-train-paysim picks LightGBM (fast); 03e-train-paysim-tuning
+# always saves its tuned models and results, and replaces the main model only when this is true.
+paysim_model:
+  allow_tuned_main_model: false
+
 paysim_data:
   kaggle_dataset: amanalisiddiqui/fraud-detection-dataset
   raw_path: data/raw/paysim.csv
