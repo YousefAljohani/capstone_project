@@ -65,6 +65,7 @@ A machine learning project that detects fraudulent credit card transactions, bui
 | Command | What it does |
 |---|---|
 | `uv sync` | Updates libraries (run after every `git pull`) |
+| `uv sync --group advanced` | Also installs the deep learning and local LLM libraries (only for notebooks `03b`, `04b` and the optional LLM) |
 | `uv run pytest` | Runs the tests |
 | `uv add <library>` | Adds a library to the project |
 | `uv add --dev <library>` | Adds a development-only tool |

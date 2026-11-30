@@ -33,6 +33,10 @@ kaggle.json
 logs/
 *.log
 
+# ---------- Training artifacts written by libraries ----------
+catboost_info/
+lightning_logs/
+
 # ---------- Jupyter ----------
 .ipynb_checkpoints/
 
