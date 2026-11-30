@@ -56,12 +56,12 @@ def main_model_warning(main):
         return (
             "⚠️ The main model uses columns a bank does not have at decision time "
             f"({', '.join(used)}). "
-            "Re-run 03-train-paysim (and 03-train-paysim-tuning if used), then this notebook."
+            "Re-run 03c-train-paysim (and 03e-train-paysim-tuning if used), then this notebook."
         )
-    if main.get("version") not in ("04", "04c"):
+    if main.get("version") not in ("03c", "03e"):
         return (
             "⚠️ The main model was saved by an old notebook version. Re-run "
-            "03-train-paysim (and 03-train-paysim-tuning if used)."
+            "03c-train-paysim (and 03e-train-paysim-tuning if used)."
         )
     return None
 
