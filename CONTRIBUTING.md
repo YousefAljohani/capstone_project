@@ -113,7 +113,10 @@ Format: `NN-stage-topic.ipynb`
 ```bash
 uv add pandas          # a library the code needs
 uv add --dev seaborn   # a development-only tool
+uv add --group advanced torch   # a heavy library only some notebooks need
 ```
+
+The `advanced` group is optional. Install it with `uv sync --group advanced`; a plain `uv sync` removes it again.
 
 Always commit `pyproject.toml` and `uv.lock` together. Do not use `pip install`: it installs the library only on your machine, and the code will fail for everyone else.
 

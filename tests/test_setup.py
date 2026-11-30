@@ -28,6 +28,13 @@ LIBRARIES = [
     "seaborn",
     "imblearn",
     "xgboost",
+    "lightgbm",
+    "catboost",
+    "shap",
+    "pyarrow",
+    "streamlit",
+    "scipy",
+    "optuna",
 ]
 
 
