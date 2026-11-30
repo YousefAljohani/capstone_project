@@ -99,6 +99,11 @@ Format: `NN-stage-topic.ipynb`
 | Features | 02 | `02-features-scaling.ipynb` |
 | Training | 03 | `03-train-baseline.ipynb` |
 | Evaluation | 04 | `04-evaluate-threshold.ipynb` |
+| Monitoring | 05 | `05-monitor-drift.ipynb` |
+| GenAI | 06 | `06-genai-explanations.ipynb` |
+| Report | 07 | `07-report-model-card.ipynb` |
+
+Notebooks run in number order. Within a stage, a topic can add a suffix, such as `03-train-paysim-tuning.ipynb`.
 
 ### Rules
 
