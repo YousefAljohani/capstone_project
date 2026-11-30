@@ -96,6 +96,7 @@ capstone_project/
 │   ├── features.py               # Split and scale data
 │   ├── train.py                  # Train the model
 │   ├── evaluate.py               # Compute metrics
+│   ├── plots.py                  # Save charts to reports/figures
 │   └── pipeline.py               # Run all stages in order
 ├── tests/                        # Tests (uv run pytest)
 ├── pyproject.toml                # Dependencies and tool settings

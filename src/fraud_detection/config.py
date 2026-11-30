@@ -1,7 +1,8 @@
 """Load the YAML config so every script reads settings from one place.
 
-Relative paths in the config are resolved from the project root (the folder
-with pyproject.toml), so scripts and notebooks work from any sub-folder.
+Every setting whose name ends in `_path` or `_dir` is resolved from the project
+root (the folder with pyproject.toml), so scripts and notebooks work from any
+sub-folder.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from typing import Any
 import yaml
 
 DEFAULT_CONFIG = Path("configs/config.yaml")
+PATH_SUFFIXES = ("_path", "_dir")
 
 
 def find_project_root(start: str | Path | None = None) -> Path:
@@ -34,10 +36,11 @@ def load_config(path: str | Path = DEFAULT_CONFIG) -> dict[str, Any]:
     with path.open(encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
-    # make every dataset path absolute so it works from any folder
+    # make every path absolute so it works from any folder
     for section in cfg.values():
-        if isinstance(section, dict) and "raw_path" in section:
-            raw_path = Path(section["raw_path"])
-            if not raw_path.is_absolute():
-                section["raw_path"] = str(root / raw_path)
+        if not isinstance(section, dict):
+            continue
+        for key, value in section.items():
+            if key.endswith(PATH_SUFFIXES) and not Path(value).is_absolute():
+                section[key] = str(root / value)
     return cfg
