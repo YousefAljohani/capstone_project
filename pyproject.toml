@@ -8,13 +8,17 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.165.0",
     "imbalanced-learn>=0.14.2",
     "joblib>=1.6.0",
     "kagglehub>=1.0.3",
     "numpy>=2.5.4",
     "pandas>=3.1.1",
+    "plotly>=7.2.0",
     "pyyaml>=6.0.3",
     "scikit-learn>=1.9.1",
+    "streamlit>=1.68.0",
+    "uvicorn>=0.55.0",
     "xgboost>=3.4.1",
 ]
 
