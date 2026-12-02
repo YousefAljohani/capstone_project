@@ -54,14 +54,16 @@ Example request:
 |---|---|
 | `fraud_probability` | Model score between 0 and 1 |
 | `is_fraud` | `true` if `fraud_probability` ≥ the decision threshold |
-| `threshold` | The decision threshold used (from the config; 0.5 until task 3.4 sets the cost-based value) |
-| `model` | Name of the loaded model, e.g. `paysim_xgboost` |
+| `threshold` | The decision threshold used (from the config; set by task 3.4) |
+| `model` | Name of the model that scored the transaction, e.g. `kumo-tabular` |
 
 ## How the model is used
 
-The saved model (`models/paysim_xgboost.joblib`) is the full scikit-learn pipeline, including log-scaling, standard scaling and one-hot encoding of `type`. The API turns the request into a one-row table and calls `predict_proba`, so no preprocessing code is duplicated in the API.
+The demo API uses NVIDIA's hosted Kumo Tabular endpoint (`POST https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-tabular/predictions`). Kumo is a tabular foundation model that learns in context, so nothing is trained or saved locally. For each request the API sends a small context of labeled PaySim rows (fraud and non-fraud) together with the new transaction, and Kumo returns the fraud probability for it.
 
-The model file and the threshold are read from the config, so the final model selected in task 3.5 and the threshold from task 3.4 can be swapped in without code changes.
+The API key is read from the `NVIDIA_API_KEY` environment variable (a local, git-ignored `.env` file; see `.env.example`). The request format is demonstrated in `scripts/kumo_api_test.py`.
+
+The decision threshold is read from the config, so the value from task 3.4 can be changed without code changes. The XGBoost model (`models/paysim_xgboost.joblib`) remains the local baseline and a possible fallback; the final model choice and its latency trade-off are recorded in task 3.5.
 
 ## Out of scope
 
@@ -75,4 +77,4 @@ PaySim's balance columns may make fraud unusually easy to detect, because of how
 
 ## Latency target
 
-p95 ≤ 200 ms per single-transaction request (Action Plan). Measured with `uv run python -m fraud_detection.latency --dataset paysim`.
+p95 ≤ 200 ms per single-transaction request (Action Plan). Kumo through the hosted endpoint is slower than this in local tests (about 388 ms p50), so this trade-off is documented in task 3.5. Measured with `uv run python -m fraud_detection.latency --dataset paysim`.

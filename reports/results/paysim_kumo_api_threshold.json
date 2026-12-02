@@ -1,0 +1,43 @@
+{
+  "settings": {
+    "context": 5000,
+    "frauds": 500,
+    "normals": 5000,
+    "batch": 500,
+    "quick": false
+  },
+  "validation": {
+    "best_f1_threshold": 0.8921873569488525,
+    "recall90_threshold": 0.9658995866775513
+  },
+  "test": {
+    "test @ 0.5": {
+      "PR_AUC": 0.968,
+      "Precision": 0.3912,
+      "Recall": 0.994,
+      "F1": 0.5614,
+      "Frauds_caught": 1633,
+      "False_alarms": 2542,
+      "threshold": 0.5
+    },
+    "test @ best-F1 (0.892)": {
+      "PR_AUC": 0.968,
+      "Precision": 0.6755,
+      "Recall": 0.966,
+      "F1": 0.795,
+      "Frauds_caught": 1587,
+      "False_alarms": 763,
+      "threshold": 0.8921873569488525
+    },
+    "test @ recall>=90% (0.966)": {
+      "PR_AUC": 0.968,
+      "Precision": 0.75,
+      "Recall": 0.928,
+      "F1": 0.8295,
+      "Frauds_caught": 1525,
+      "False_alarms": 508,
+      "threshold": 0.9658995866775513
+    }
+  },
+  "note": "Estimates from weighted samples of the real validation/test splits."
+}
