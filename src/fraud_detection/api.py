@@ -3,6 +3,7 @@ from functools import lru_cache
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
+from fraud_detection.explain import explain_transaction
 from fraud_detection.nvidia_api import (
     load_context,
     predict_transaction,
@@ -39,6 +40,15 @@ def predict(transaction: Transaction):
         get_context(),
     )
 
+    explanation = None
+
+    if result["is_fraud"]:
+        explanation = explain_transaction(
+            transaction_data,
+            result["fraud_probability"],
+            result["threshold"],
+        )
+
     return {
         "transaction": transaction_data,
         "fraud_probability": result["fraud_probability"],
@@ -46,4 +56,6 @@ def predict(transaction: Transaction):
         "alert": result["alert"],
         "threshold": result["threshold"],
         "model": result["model"],
+        "explanation": explanation["explanation"] if explanation else None,
+        "explanation_source": explanation["explanation_source"] if explanation else None,
     }

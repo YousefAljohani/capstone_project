@@ -699,6 +699,12 @@ if page == "Transaction Analysis" or st.session_state.get("open_analysis"):
                 unsafe_allow_html=True,
             )
 
+        if result.get("explanation"):
+            source = "AI-written" if result.get("explanation_source") == "llm" else "Template-based"
+            st.markdown("**Why it was flagged**")
+            st.info(result["explanation"])
+            st.caption(f"{source} summary. Draft for the analyst to review before any action.")
+
         st.write("")
 
         with st.expander("Transaction Details"):
