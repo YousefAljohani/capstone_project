@@ -111,7 +111,6 @@ capstone_project/
 ├── data/
 │   ├── raw/                      # Original datasets (not committed)
 │   └── processed/                # Prepared data (not committed)
-├── models/                       # Trained models (not committed)
 ├── notebooks/                    # Exploration, named NN-stage-topic.ipynb
 ├── reports/figures/              # Saved charts and results
 ├── scripts/
