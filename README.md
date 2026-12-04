@@ -1,11 +1,36 @@
-# Credit Card Fraud Detection
+# Bank Transaction Fraud Detection System
 
-A machine learning project that detects fraudulent credit card transactions, built with a reproducible workflow so every team member works in the same environment.
+A system that scores bank transactions for fraud, raises an alert above a decision threshold and gives the analyst a short explanation for each flagged transaction. Built with a reproducible workflow so every team member works in the same environment.
 
 **Datasets:**
 
-- [Kaggle – Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) (main dataset)
-- [Kaggle – Fraud Detection Dataset (PaySim)](https://www.kaggle.com/datasets/amanalisiddiqui/fraud-detection-dataset)
+- [Kaggle – Fraud Detection Dataset (PaySim)](https://www.kaggle.com/datasets/amanalisiddiqui/fraud-detection-dataset) (used by the API and demo)
+- [Kaggle – Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) (real-data benchmark)
+
+## System diagram
+
+![System diagram](docs/system_diagram.png)
+
+The dashboard and the replay script send a transaction to `POST /predict`. The API sends it to NVIDIA's hosted Kumo Tabular model together with 5,000 labeled PaySim rows, raises an alert if the score is at least 0.892, and explains flagged transactions (LLM, with a template fallback). Details: [docs/api_input_scope.md](docs/api_input_scope.md).
+
+## Run the demo
+
+You need the PaySim data (step 4 below) and an NVIDIA API key: copy `.env.example` to `.env` and fill in `NVIDIA_API_KEY`. Run each command in its own terminal:
+
+```bash
+uv run uvicorn fraud_detection.api:app --port 8000
+uv run streamlit run app.py
+uv run python scripts/replay_demo.py
+```
+
+The dashboard opens at http://localhost:8501 and the API docs are at http://localhost:8000/docs. For the demo, open the **Live Replay** page in the dashboard and press **Start Replay**; the script does the same in the terminal. The replay sends 10 PaySim transactions (3 of them fraud) and compares each decision with the real label. The first request is slower because the API loads the context rows.
+
+With Docker (the data and the key are not inside the image, so pass both in):
+
+```bash
+docker build -t athar-fraud .
+docker run --env-file .env -v "${PWD}/data:/app/data" -p 8000:8000 -p 8501:8501 athar-fraud
+```
 
 ## Getting started
 
@@ -81,6 +106,9 @@ capstone_project/
 ├── .vscode/                      # Shared editor settings and extensions
 ├── configs/
 │   └── config.yaml               # Project settings
+├── app.py                        # Streamlit dashboard
+├── Dockerfile                    # Runs the API and dashboard
+├── docs/                         # API scope and system diagram
 ├── data/
 │   ├── raw/                      # Original datasets (not committed)
 │   └── processed/                # Prepared data (not committed)
@@ -88,9 +116,13 @@ capstone_project/
 ├── notebooks/                    # Exploration, named NN-stage-topic.ipynb
 ├── reports/figures/              # Saved charts and results
 ├── scripts/
+│   ├── replay_demo.py            # Replay transactions for the demo
 │   └── setup.sh                  # One-time local setup (bash scripts/setup.sh)
 ├── src/fraud_detection/
 │   ├── config.py                 # Load settings
+│   ├── api.py                    # FastAPI service (POST /predict)
+│   ├── nvidia_api.py             # Call hosted Kumo Tabular, apply the threshold
+│   ├── explain.py                # Explain flagged transactions
 │   ├── data.py                   # Download, load and validate datasets
 │   ├── features.py               # Split and scale data
 │   ├── train.py                  # Train the model
@@ -116,6 +148,5 @@ Samsung Innovation Campus - Immersive with MISK Skills
 | Albandari Altalhi | [@AlbandariAltalhi](https://github.com/AlbandariAltalhi) |
 | Aser Zahrani | [@ZahraniAser](https://github.com/ZahraniAser) |
 | Razan Alrashed | [@RazanAlrashed](https://github.com/RazanAlrashed) |
-| Remas Hamrun | [@Remas-pro](https://github.com/Remas-pro) |
 | Wiam Alrefaei | [@Wiam1O](https://github.com/Wiam1O) |
 | Yousef Aljohani | [@YousefAljohani](https://github.com/YousefAljohani) |
