@@ -1,0 +1,49 @@
+{
+  "tuning": {
+    "model": "tabm",
+    "dataset": "creditcard",
+    "imbalance": "smote",
+    "smote_ratio": 0.1,
+    "cv_folds": 3,
+    "n_iter": 4,
+    "scoring": "average_precision",
+    "cv_pr_auc_mean": 0.8258,
+    "cv_pr_auc_std": 0.0257,
+    "best_params": {
+      "d_block": 512,
+      "dropout": 0.006175348288740734,
+      "epochs": 12,
+      "lr": 0.0018230318311770954,
+      "n_blocks": 2,
+      "weight_decay": 0.00026587543983272726
+    },
+    "train_rows": 226980,
+    "train_frauds": 378,
+    "fit_seconds": 587.3
+  },
+  "test": {
+    "pr_auc": 0.8163879122995215,
+    "roc_auc": 0.9481566265843776,
+    "precision": 0.8105263157894737,
+    "recall": 0.8105263157894737,
+    "f1": 0.8105263157894737,
+    "threshold": 0.5,
+    "tn": 56633,
+    "fp": 18,
+    "fn": 18,
+    "tp": 77,
+    "baseline_pr_auc": 0.0016741268107003137
+  },
+  "data": {
+    "train": {
+      "rows": 226980,
+      "frauds": 378,
+      "fraud_rate": 0.0016653449643140364
+    },
+    "test": {
+      "rows": 56746,
+      "frauds": 95,
+      "fraud_rate": 0.0016741268107003137
+    }
+  }
+}

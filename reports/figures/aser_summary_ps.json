@@ -1,0 +1,9 @@
+{
+  "dataset": "Fraud Detection (amanalisiddiqui)",
+  "rows": 6362620,
+  "columns": 11,
+  "fraud rows": 8213,
+  "fraud %": 0.129,
+  "missing cells": 0,
+  "duplicate rows": 0
+}

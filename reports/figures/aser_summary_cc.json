@@ -1,0 +1,9 @@
+{
+  "dataset": "Credit Card Fraud (mlg-ulb)",
+  "rows": 284807,
+  "columns": 31,
+  "fraud rows": 492,
+  "fraud %": 0.173,
+  "missing cells": 0,
+  "duplicate rows": 1081
+}

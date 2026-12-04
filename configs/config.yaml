@@ -11,3 +11,30 @@ paysim_data:
   kaggle_dataset: amanalisiddiqui/fraud-detection-dataset
   raw_path: data/raw/paysim.csv
   target: isFraud # 1 = fraud
+
+# Settings for preprocessing and model training (src/fraud_detection/features.py, train.py)
+training:
+  test_size: 0.2 # share of rows kept aside for the final test (never used for tuning)
+  chronological_split: false # true = the latest rows (by Time / step) become the test set
+  drop_duplicates: true # remove exact duplicate rows before splitting (avoids train/test leakage)
+  cv_folds: 5 # tuning folds; every fold keeps the real fraud rate
+  n_iter: 20 # random-search tries per model
+  scoring: average_precision # PR-AUC, the metric used to pick the best settings
+  imbalance: smote # smote | class_weight | none (applied to training folds only)
+  smote_ratio: 0.1 # SMOTE adds fakes until fraud = 10% of non-fraud (not 50%)
+  n_jobs: -1 # -1 = use all CPU cores
+  max_train_rows: # speed-up for the huge PaySim file: keep all frauds, sample the rest
+    creditcard: null
+    paysim: 500000
+
+# Settings for NVIDIA Kumo Tabular (src/fraud_detection/kumo.py). Kumo is not trained: it reads
+# labeled rows (the "context") and predicts new rows in one pass.
+kumo:
+  size: small # small | medium | large
+  num_estimators: 4 # ensemble members; 8 runs out of memory on a 16 GB T4
+  context_rows: 20000 # labeled rows Kumo sees (it was trained with up to 60,000)
+  fraud_share: 0.10 # share of frauds in the context (real rate is 0.13%); real rows, no SMOTE
+  context_seed: 0 # fixed in advance so we do not pick a lucky context
+  batch_size: 20000 # query rows scored per call
+  validation_normals: 50000 # normal validation rows scored (weighted back); all frauds are kept
+  engineered_features: false # true = add errorOrig / errorDest to the 7 raw PaySim columns

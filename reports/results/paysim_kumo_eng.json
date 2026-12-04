@@ -1,0 +1,91 @@
+{
+  "tuning": {
+    "model": "kumo_eng",
+    "dataset": "paysim",
+    "imbalance": "none (real-row context)",
+    "cv_folds": 0,
+    "n_iter": 0,
+    "scoring": "average_precision",
+    "cv_pr_auc_mean": 0.9998,
+    "cv_pr_auc_std": null,
+    "best_params": {
+      "size": "small",
+      "num_estimators": 4,
+      "context_rows": 20000,
+      "fraud_share": 0.1
+    },
+    "train_rows": 20000,
+    "train_frauds": 2000,
+    "fit_seconds": 15.3
+  },
+  "test": {
+    "pr_auc": 0.9982642798533289,
+    "roc_auc": 0.9997970209137197,
+    "precision": 0.9307211811470755,
+    "recall": 0.9975654290931223,
+    "f1": 0.9629847238542891,
+    "threshold": 0.5,
+    "tn": 1270759,
+    "fp": 122,
+    "fn": 4,
+    "tp": 1639,
+    "baseline_pr_auc": 0.0012911347840983745
+  },
+  "test_tuned_threshold": {
+    "pr_auc": 0.9982642798533289,
+    "roc_auc": 0.9997970209137197,
+    "precision": 0.9849306811332128,
+    "recall": 0.9945222154595252,
+    "f1": 0.9897032101756511,
+    "threshold": 0.9533666372299194,
+    "tn": 1270856,
+    "fp": 25,
+    "fn": 9,
+    "tp": 1634,
+    "baseline_pr_auc": 0.0012911347840983745,
+    "FA_at_99recall": 5
+  },
+  "validation": {
+    "PR_AUC": 0.9998,
+    "Precision": 1.0,
+    "Recall": 0.9977,
+    "F1": 0.9989,
+    "Frauds_caught": 1311,
+    "False_alarms": 0,
+    "threshold": 0.9533666372299194,
+    "FA_at_99recall": 0
+  },
+  "data": {
+    "train": {
+      "rows": 5090096,
+      "frauds": 6570,
+      "fraud_rate": 0.0012907418642005967
+    },
+    "test": {
+      "rows": 1272524,
+      "frauds": 1643,
+      "fraud_rate": 0.0012911347840983745
+    }
+  },
+  "kumo": {
+    "features": [
+      "step",
+      "type",
+      "amount",
+      "oldbalanceOrg",
+      "newbalanceOrig",
+      "oldbalanceDest",
+      "newbalanceDest",
+      "errorOrig",
+      "errorDest"
+    ],
+    "context_seed": 0,
+    "predict_seconds": 1139.8,
+    "latency": {
+      "p50_ms": 387.14,
+      "p95_ms": 398.85,
+      "requests": 100,
+      "device": "cuda"
+    }
+  }
+}

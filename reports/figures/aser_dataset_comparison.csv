@@ -1,0 +1,9 @@
+,Credit Card Fraud (mlg-ulb),Fraud Detection (amanalisiddiqui)
+rows,284807,6362620
+columns,31,11
+fraud rows,492,8213
+fraud %,0.173,0.129
+missing cells,0,0
+duplicate rows,1081,0
+feature meaning,V1-V28 anonymized (PCA); only Time and Amount readable,"Readable columns (step, type, amount, balances, isFraud)"
+origin / domain,"European card transactions, 2 days, 2013 (real, anonymized)",PaySim mobile-money simulation (synthetic) - confirm on the Kaggle page
