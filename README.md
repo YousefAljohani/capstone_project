@@ -11,7 +11,7 @@ A system that scores bank transactions for fraud, raises an alert above a decisi
 
 ![System diagram](docs/system_diagram.png)
 
-The dashboard and the replay script send a transaction to `POST /predict`. The API sends it to NVIDIA's hosted Kumo Tabular model together with 5,000 labeled PaySim rows, raises an alert if the score is at least 0.892, and explains flagged transactions (LLM, with a template fallback). Details: [docs/api_input_scope.md](docs/api_input_scope.md).
+The dashboard sends a transaction to `POST /predict`. The API sends it to NVIDIA's hosted Kumo Tabular model together with 5,000 labeled PaySim rows, raises an alert if the score is at least 0.892, and explains flagged transactions (LLM, with a template fallback). Details: [docs/api_input_scope.md](docs/api_input_scope.md).
 
 ## Run the demo
 
@@ -20,10 +20,9 @@ You need the PaySim data (step 4 below) and an NVIDIA API key: copy `.env.exampl
 ```bash
 uv run uvicorn fraud_detection.api:app --port 8000
 uv run streamlit run app.py
-uv run python scripts/replay_demo.py
 ```
 
-The dashboard opens at http://localhost:8501 and the API docs are at http://localhost:8000/docs. For the demo, open the **Live Replay** page in the dashboard and press **Start Replay**; the script does the same in the terminal. The replay sends 10 PaySim transactions (3 of them fraud) and compares each decision with the real label. The first request is slower because the API loads the context rows.
+The dashboard opens at http://localhost:8501 and the API docs are at http://localhost:8000/docs. Use the **Transaction Analysis** page to score a transaction. The first request is slower because the API loads the context rows.
 
 With Docker (the data and the key are not inside the image, so pass both in):
 
@@ -116,7 +115,6 @@ capstone_project/
 ├── notebooks/                    # Exploration, named NN-stage-topic.ipynb
 ├── reports/figures/              # Saved charts and results
 ├── scripts/
-│   ├── replay_demo.py            # Replay transactions for the demo
 │   └── setup.sh                  # One-time local setup (bash scripts/setup.sh)
 ├── src/fraud_detection/
 │   ├── config.py                 # Load settings
